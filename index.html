@@ -8,9 +8,9 @@
   <style>
     body { margin: 0; background: #f8e6cc; color: #24251a; text-align: center;
            font-family: Montserrat, sans-serif; }
-    .sampul video. { position: relative; max-width: 480px; margin: 0 auto;
+    .sampul { position: relative; max-width: 480px; margin: 0 auto;
               container-type: inline-size; }
-    .sampul video. { display: block; width: 100%; }
+    .sampul video { display: block; width: 100%; }
     /* Naik/turunkan posisi nama dan tombol lewat nilai top */
     .tamu { position: absolute; top: 68%; left: 15%; right: 15%; }
     p { margin: 0; font-size: 4cqw; }
@@ -21,7 +21,7 @@
 </head>
 <body>
   <main class="sampul">
-    <video src="latar.mp4" alt="Pernikahan Hajar &amp; Dimas, 10 Januari 2027">
+    <video src="latar.mp4" autoplay loop muted playsinline preload="auto" aria-label="Pernikahan Hajar &amp; Dimas, 10 Januari 2027"></video>
     <div class="tamu">
       <p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
       <h1 id="nama">Tamu Undangan</h1>
@@ -30,6 +30,11 @@
     </div>
   </main>
   <script>
+    // Putar ulang saat layar disentuh jika autoplay diblokir HP
+    const video = document.querySelector("video");
+    video.muted = true;
+    video.play().catch(() => {});
+    document.addEventListener("touchstart", () => video.play(), { once: true });
     const nama = new URLSearchParams(location.search).get('to');
     if (nama) document.getElementById('nama').textContent = nama;
   </script>
