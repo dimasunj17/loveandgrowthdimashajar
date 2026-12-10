@@ -2,10 +2,36 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Undangan Hajar &amp; Dimas</title>
-  <script>
-    location.replace("https://ljljlk.my.canva.site/dimasandhajar/page-2");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undangan Pernikahan Hajar &amp; Dimas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #f8e6cc; color: #24251a; text-align: center;
+           font-family: Montserrat, sans-serif; }
+    .sampul { position: relative; max-width: 480px; margin: 0 auto;
+              container-type: inline-size; }
+    .sampul img { display: block; width: 100%; }
+    /* Naik/turunkan posisi nama dan tombol lewat nilai top */
+    .tamu { position: absolute; top: 68%; left: 15%; right: 15%; }
+    p { margin: 0; font-size: 4cqw; }
+    h1 { margin: 2cqw 0 4cqw; font: 9cqw Gaegu, cursive; }
+    a { display: inline-block; padding: 3.5cqw 7cqw; border-radius: 2.5cqw;
+        background: #838e39; color: #fff; font-size: 4cqw; text-decoration: none; }
+  </style>
 </head>
-<body></body>
+<body>
+  <main class="sampul">
+    <img src="latar.jpg" alt="Pernikahan Hajar &amp; Dimas, 10 Januari 2027">
+    <div class="tamu">
+      <p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
+      <h1 id="nama">Tamu Undangan</h1>
+      <!-- Ganti dengan link lengkap undangan Canva -->
+      <a href="LINK_LENGKAP_UNDANGAN">Buka Undangan</a>
+    </div>
+  </main>
+  <script>
+    const nama = new URLSearchParams(location.search).get('to');
+    if (nama) document.getElementById('nama').textContent = nama;
+  </script>
+</body>
 </html>
