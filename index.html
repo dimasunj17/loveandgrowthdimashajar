@@ -3,46 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pernikahan Hajar & Dimas</title>
+  <title>Undangan</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body, html { width: 100%; height: 100%; overflow: hidden; font-family: 'Georgia', serif; }
-    
-    /* Menampilkan Canva full screen */
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* Kotak overlay untuk nama tamu */
-    .guest-overlay {
-      position: fixed;
-      top: 63%; /* Sesuaikan angka ini agar pas di bawah tulisan 'Kepada Yth.' */
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      font-size: 18px;
-      font-weight: bold;
-      color: #3d352e; /* Sesuaikan dengan warna teks di desain Canva */
-      pointer-events: none; /* Agar tidak menghalangi klik tombol Buka Undangan */
-      width: 80%;
-      z-index: 10;
-    }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column;
+           justify-content:center; align-items:center; text-align:center;
+           font-family:Georgia, serif; background:#f7f2ea; color:#3d342b; }
+    a { margin-top:24px; padding:12px 28px; border-radius:30px;
+        background:#3d342b; color:#fff; text-decoration:none; }
   </style>
 </head>
 <body>
-
-  <div class="guest-overlay" id="nama-tamu">Bapak/Ibu/Saudara/i</div>
-  <iframe src="https://ljljlk.my.canva.site/dimasandhajar"></iframe>
+  <p>Kepada Yth.</p>
+  <h2 id="tamu">Bapak/Ibu/Saudara/i</h2>
+  <a href="https://ljljlk.my.canva.site">Buka Undangan</a>
 
   <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const tamu = urlParams.get('to');
-    if (tamu) {
-      document.getElementById('nama-tamu').innerText = tamu;
-    }
+    const nama = new URLSearchParams(location.search).get('to');
+    if (nama) document.getElementById('tamu').textContent = nama;
   </script>
-
 </body>
 </html>
